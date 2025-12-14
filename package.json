@@ -1,0 +1,21 @@
+{
+  "name": "game_planning_3",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "party-game",
+    "websocket",
+    "guessing-game"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "忘年会向け 20人同時プレイのボール数当てくじゲーム",
+  "dependencies": {
+    "express": "^5.2.1",
+    "nanoid": "^5.1.6",
+    "ws": "^8.18.3"
+  }
+}

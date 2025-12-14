@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ボール数当てくじ | 忘年会ゲーム</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>ボール数当てくじ</h1>
+        <p>最大20人が同時に遊べる忘年会ゲーム</p>
+      </header>
+
+      <section class="card" id="join-card">
+        <h2>ルームに参加</h2>
+        <div class="field">
+          <label for="roomId">ルームID</label>
+          <input id="roomId" type="text" placeholder="例) bonenkai24" />
+        </div>
+        <div class="field">
+          <label for="playerName">名前</label>
+          <input id="playerName" type="text" placeholder="あなたの名前" />
+        </div>
+        <div class="field checkbox">
+          <input id="isHost" type="checkbox" />
+          <label for="isHost">自分がホスト（ラウンド開始権限あり）</label>
+        </div>
+        <button id="joinBtn" class="primary">入室する</button>
+        <p class="hint">
+          * 最初のホストだけがラウンド開始ボタンを持ちます。ホスト不在なら次に入った人がホストでもOK。
+        </p>
+      </section>
+
+      <section class="card hidden" id="room-card">
+        <div class="room-header">
+          <div>
+            <div class="label">現在のルーム</div>
+            <div id="roomLabel" class="strong"></div>
+          </div>
+          <div>
+            <div class="label">あなた</div>
+            <div id="playerLabel" class="strong"></div>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div>
+            <h3>参加者</h3>
+            <ul id="participants" class="participants"></ul>
+          </div>
+          <div class="host-panel">
+            <h3>ラウンド操作</h3>
+            <div id="hostOnly">ホストだけが開始できます</div>
+            <div class="field">
+              <label for="duration">制限時間（秒）</label>
+              <input id="duration" type="number" min="5" max="120" value="30" />
+            </div>
+            <button id="startBtn" class="primary">ラウンド開始</button>
+            <div id="hostNotice" class="muted"></div>
+          </div>
+        </div>
+
+        <div class="card inner">
+          <h3>現在のラウンド</h3>
+          <div id="roundStatus" class="round-status">待機中...</div>
+          <div id="ballArea" class="ball-area hidden" aria-hidden="true"></div>
+          <div id="guessArea" class="guess-area">
+            <input id="guessInput" type="number" placeholder="70〜99" min="70" max="99" />
+            <button id="guessBtn" class="primary">予想を送信</button>
+          </div>
+          <div id="message" class="message"></div>
+        </div>
+
+        <div class="card inner">
+          <h3>結果</h3>
+          <div id="resultSummary" class="result-summary muted">まだ結果はありません</div>
+          <table id="leaderboard" class="leaderboard hidden">
+            <thead>
+              <tr>
+                <th>順位</th>
+                <th>名前</th>
+                <th>予想</th>
+                <th>差</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
+
